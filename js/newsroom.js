@@ -7,6 +7,7 @@
   const topic = el("story-topic"), sort = el("story-sort"), controls = el("story-controls");
   const more = el("story-more"), retry = el("story-retry");
   const dateFormat = new Intl.DateTimeFormat("en-GB", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  const searchAlternatives = new Map([["parking", ["car park", "park free", "free to park"]]]);
   const filenamePattern = /^[a-z0-9][a-z0-9_-]*\.json$/i;
   const textFromHtml = html => {
     if (typeof html !== "string") return "";
@@ -61,7 +62,7 @@
     const matching = stories.filter(story => {
       if (topic.value && topic.value !== story.tag) return false;
       const haystack = (story.title + " " + story.text + " " + (topics[story.tag] || "")).toLowerCase();
-      return words.every(word => haystack.includes(word));
+      return words.every(word => haystack.includes(word) || searchAlternatives.get(word)?.some(term => haystack.includes(term)));
     });
     if (sort.value === 'oldest') matching.reverse();
     const visible = matching.slice(0,limit);
