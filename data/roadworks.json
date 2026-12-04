@@ -1,0 +1,150 @@
+{
+  "checked": "2026-12-04",
+  "works": [
+    {
+      "id": "st-johns-newport",
+      "road": "St Johns Road",
+      "town": "Newport",
+      "start": "2026-12-04",
+      "end": "2026-12-08",
+      "hours": "From 08:00 on 4 December until 17:00 on 8 December, or earlier if works finish",
+      "detail": "Utility works. The notice says the whole road is affected; follow local diversion signs.",
+      "status": "planned",
+      "location": [
+        50.7,
+        -1.295
+      ],
+      "source": "https://publicnoticeportal.uk/notice/traffic-and-roads/6b103ae6b37634e920de8656",
+      "credit": "Council closure notice"
+    },
+    {
+      "id": "mill-hill-cowes",
+      "road": "Mill Hill Road",
+      "town": "Cowes",
+      "start": "2026-12-07",
+      "end": "2026-12-09",
+      "hours": "From 09:00 on 7 December until 18:00 on 9 December, or earlier if works finish",
+      "detail": "Utility works. The notice says the whole road is affected, with a signed diversion.",
+      "status": "planned",
+      "location": [
+        50.762,
+        -1.299
+      ],
+      "source": "https://publicnoticeportal.uk/notice/traffic-and-roads/6b103ae6b37634e920de8656",
+      "credit": "Council closure notice"
+    },
+    {
+      "id": "clarence-east-cowes",
+      "road": "Clarence Road",
+      "town": "East Cowes",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "hours": "From 08:00 on 7 December until 17:00 on 10 December, or earlier if works finish",
+      "detail": "Utility works. The notice says the whole road is affected, with a signed diversion.",
+      "status": "planned",
+      "location": [
+        50.757,
+        -1.286
+      ],
+      "source": "https://publicnoticeportal.uk/notice/traffic-and-roads/6b103ae6b37634e920de8656",
+      "credit": "Council closure notice"
+    },
+    {
+      "id": "military-freshwater",
+      "road": "Military Road",
+      "town": "Freshwater",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "hours": "One daytime shift, expected Tuesday 8 December, 08:00 to 16:00",
+      "detail": "The notice allows one shift between 8 and 10 December. Check the official map before travelling.",
+      "status": "planned",
+      "location": [
+        50.68,
+        -1.512
+      ],
+      "source": "https://publicnoticeportal.uk/notice/traffic-and-roads/6b103ae6b37634e920de8656",
+      "credit": "Council closure notice",
+      "story": "stories/2026-12-04-military-road-closure.html"
+    },
+    {
+      "id": "nunnery-newport",
+      "road": "Nunnery Lane",
+      "town": "Newport",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "hours": "One day within this window, 08:00 to 16:00",
+      "detail": "Carriageway repairs between Watergate Road and Whitcombe Road.",
+      "status": "planned",
+      "location": [
+        50.7,
+        -1.295
+      ],
+      "source": "https://islandroads.com/current-works/weekly-programme/",
+      "credit": "Island Roads weekly programme"
+    },
+    {
+      "id": "lynch-calbourne",
+      "road": "Lynch Lane",
+      "town": "Calbourne",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "hours": "09:00 to 16:00, or earlier if works finish",
+      "detail": "Utility works. The notice says the whole road is affected, with a signed diversion.",
+      "status": "planned",
+      "location": [
+        50.679,
+        -1.401
+      ],
+      "source": "https://publicnoticeportal.uk/notice/traffic-and-roads/6b103ae6b37634e920de8656",
+      "credit": "Council closure notice"
+    },
+    {
+      "id": "marlborough-ryde",
+      "road": "Marlborough Road",
+      "town": "Ryde",
+      "start": "2026-12-10",
+      "end": "2026-12-11",
+      "hours": "Overnight, 19:30 to 06:00",
+      "detail": "Traffic signal work between Hayward Avenue and Great Preston Road.",
+      "status": "planned",
+      "location": [
+        50.719,
+        -1.159
+      ],
+      "source": "https://islandroads.com/current-works/weekly-programme/",
+      "credit": "Island Roads weekly programme"
+    },
+    {
+      "id": "victoria-ventnor",
+      "road": "Victoria Street",
+      "town": "Ventnor",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "hours": "Closure at all times during the planned work",
+      "detail": "Carriageway repair between Albert Street and Dudley Road.",
+      "status": "planned",
+      "location": [
+        50.595,
+        -1.205
+      ],
+      "source": "https://islandroads.com/current-works/weekly-programme/",
+      "credit": "Island Roads weekly programme"
+    },
+    {
+      "id": "yaverland-sandown",
+      "road": "Yaverland Road",
+      "town": "Sandown",
+      "start": "2026-12-09",
+      "end": "2026-12-11",
+      "hours": "One day within this window, 08:00 to 16:00",
+      "detail": "Carriageway repairs between Bembridge Road and the junction with the local footpath numbered 44.",
+      "status": "planned",
+      "location": [
+        50.654,
+        -1.149
+      ],
+      "source": "https://islandroads.com/current-works/weekly-programme/",
+      "credit": "Island Roads weekly programme"
+    }
+  ]
+}
