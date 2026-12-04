@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check selected Isle of Wight road closures, search by town or road, and see the sources behind each update.">
+  <title>Island roadworks and closures | News Drop Isle of Wight</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="CSS/newsroom.css">
+  <link rel="stylesheet" href="CSS/roadworks.css">
+  <script src="js/roadworks.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to roadworks</a>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="edition"><span>ISLE OF WIGHT</span><span>TRAVEL DESK</span></p>
+      <a class="brand" href="./" aria-label="News Drop home">News Drop<span>.</span></a>
+      <p class="strapline">News at the speed of Wight</p>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./#latest">Latest news</a><a href="weather.html">Island weather</a><a href="roadworks.html" aria-current="page">Roadworks</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap roads">
+    <section class="roads-intro" aria-labelledby="roads-title">
+      <p class="kicker">ISLAND TRAVEL</p>
+      <h1 id="roads-title">Island roadworks</h1>
+      <p>Find selected road closures and upcoming works across the Isle of Wight.</p>
+      <div class="road-notice">
+        <strong>Checked by News Drop. Not a live feed.</strong>
+        <p>Dates can change, and this is not a complete list. Check the official map and follow signs on the road.</p>
+        <a class="road-primary" href="https://islandroads.com/roadworks/?map=true">Open the official Island Roads map</a>
+      </div>
+      <p id="road-checked" class="road-checked" hidden></p>
+    </section>
+    <form id="road-filters" class="controls road-controls" role="search" hidden>
+      <label>Search road or town <input id="road-query" type="search" placeholder="Try Military Road or Cowes"></label>
+      <label>Town or village <select id="road-town"><option value="">Whole Island</option></select></label>
+      <label>When <select id="road-when"><option value="all">Today and upcoming</option><option value="today">Scheduled for today</option><option value="upcoming">Starting after today</option></select></label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <div id="road-view-controls" class="road-view-controls" hidden>
+      <button type="button" id="road-map-toggle" aria-expanded="false" aria-controls="road-map-panel">Show map</button>
+    </div>
+    <p id="road-status" class="status" role="status">Loading News Drop’s roadworks list…</p>
+    <noscript><p>Turn on JavaScript for News Drop’s filters and map. The official Island Roads map is linked above.</p></noscript>
+    <section id="road-map-panel" aria-labelledby="road-map-heading" hidden>
+      <h2 id="road-map-heading">Map of affected places</h2>
+      <p id="road-map-note">Pins show approximate areas, not closure boundaries. Use the list or official map for details.</p>
+      <p id="road-map-status" role="status"></p>
+      <div id="road-map" role="region" aria-label="Interactive map of towns with listed works" aria-describedby="road-map-note"></div>
+    </section>
+    <div id="road-list" class="road-list"></div>
+    <p class="road-sources">Sources for each item are linked above. For broader coverage, see the <a href="https://islandroads.com/current-works/weekly-programme/">Island Roads weekly programme</a> and the <a href="https://islandroads.com/roadworks/?map=true">official roadworks map</a>.</p>
+  </main>
+  <footer><div class="wrap"><strong>News Drop Isle of Wight</strong><span>Local news and useful information for the Island.</span></div></footer>
+</body>
+</html>
