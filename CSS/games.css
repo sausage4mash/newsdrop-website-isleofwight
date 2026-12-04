@@ -1,0 +1,23 @@
+.games{padding-block:clamp(1.4rem,4vw,3rem) 3rem}
+.games-intro{display:flex;justify-content:space-between;gap:1rem;align-items:end;padding-bottom:1.25rem}
+.games h1{font-size:clamp(3.3rem,8vw,6rem);line-height:1;letter-spacing:-.06em;margin:0}
+.games p:not(.kicker){color:var(--quiet);margin:.45rem 0 0}
+.games-motif{display:flex;gap:.3rem;margin:0 .4rem .3rem 0;transform:rotate(-5deg)}
+.games-motif span{width:clamp(2.2rem,5vw,3.1rem);aspect-ratio:1;display:grid;place-items:center;background:#172a29;color:var(--white);border-radius:.2rem;font:700 clamp(1.3rem,3vw,2rem)/1 var(--serif)}
+.games-motif span:nth-child(3){background:var(--red);transform:translateY(-.35rem)}
+.games-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--red);padding:clamp(.85rem,3vw,1.8rem);min-width:0}
+.games-card h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.035em}
+.games-editions{padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;list-style:none}
+.games-editions li{display:flex;flex-direction:column;justify-content:start;padding:clamp(.35rem,2vw,.9rem);background:#f1f2e9;border:1px solid #d9dfd8;border-top:3px solid #172a29;border-radius:.25rem;min-width:0}
+.games-editions li span{font-size:.77rem;color:var(--red);font-weight:800}
+.games-editions strong{font:700 clamp(.95rem,2.6vw,1.3rem)/1.2 var(--serif);margin:.15rem 0;overflow-wrap:anywhere}
+.games-editions small,.games #crossword-privacy,.games-credit{font-size:.85rem;color:var(--quiet)}
+.games-actions,.games-credit{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.games-actions a,.games-credit a{font-weight:700}
+.games-actions button{background:#172a29;border-color:#172a29;color:var(--white)}
+.games-actions button:hover{background:#304841}
+.games-credit{margin-top:1rem;padding-top:.6rem;border-top:1px solid var(--line);justify-content:space-between}
+.games-credit p{margin:0!important}
+#crossword-player{margin-top:1rem;max-width:100%;background:#f1f2e9;border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
+#crossword-player iframe{display:block;width:100%;height:740px;border:0}
+@media(max-width:40rem){.games-motif{display:none}.games-card:has(#crossword-player:not([hidden])){padding-inline:.65rem}#crossword-player iframe{height:800px}}

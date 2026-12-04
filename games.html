@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords, from a 5×5 mini to an 11×11 challenge, refreshed daily.">
+  <title>Games and Daily Crosswords | News Drop Isle of Wight</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="CSS/newsroom.css">
+  <link rel="stylesheet" href="CSS/games.css">
+  <script src="js/games.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to games</a>
+  <header class="masthead"><div class="wrap">
+    <p class="edition"><span>ISLE OF WIGHT</span><span>PUZZLE DESK</span></p>
+    <a class="brand" href="./" aria-label="News Drop home">News Drop<span>.</span></a>
+    <p class="strapline">News at the speed of Wight</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./#latest">Latest news</a><a href="weather.html">Island weather</a><a href="roadworks.html">Roadworks</a><a href="./#island-links">Travel &amp; local links</a><a href="games.html" aria-current="page">Games</a><a href="contact.html">Contact</a>
+    </nav>
+  </div></header>
+  <main id="main" class="wrap games">
+    <section class="games-intro" aria-labelledby="games-title">
+      <div>
+        <p class="kicker">THE PUZZLE DESK</p>
+        <h1 id="games-title">Games</h1>
+        <p>Put the kettle on. Three new crosswords to get your teeth into every day.</p>
+      </div>
+      <div class="games-motif" aria-hidden="true"><span>W</span><span>I</span><span>G</span><span>H</span><span>T</span></div>
+    </section>
+    <section class="games-card" aria-labelledby="crossword-title">
+      <div class="games-card-head">
+        <p class="kicker">FRESH DAILY · FREE TO PLAY</p>
+        <h2 id="crossword-title">The daily crossword</h2>
+        <p>Start with the mini or go straight for Midnight. No account needed.</p>
+      </div>
+      <ul class="games-editions" aria-label="Daily crossword editions">
+        <li><span>5×5</span><strong>Morning</strong><small>A quick warm-up</small></li>
+        <li><span>7×7</span><strong>Evening</strong><small>A little more to chew on</small></li>
+        <li><span>11×11</span><strong>Midnight</strong><small>The big one</small></li>
+      </ul>
+      <div class="games-launch" id="crossword-launch">
+        <div class="games-actions">
+          <button type="button" id="crossword-load" aria-controls="crossword-player" aria-expanded="false" aria-describedby="crossword-privacy" hidden>Load crossword</button>
+          <a href="https://chaosword.com/">Play on Chaosword <span aria-hidden="true">↗</span></a>
+        </div>
+        <p id="crossword-privacy" hidden>Loading the player lets Chaosword use cookies for saved progress and analytics. <a href="https://chaosword.com/privacy">Chaosword privacy policy</a>.</p>
+      </div>
+      <div id="crossword-player" hidden></div>
+      <div class="games-credit">
+        <p>Free daily crosswords by <a href="https://chaosword.com/">Chaosword</a>.</p>
+        <a href="https://chaosword.com/crossword-archive">Browse past puzzles <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>News Drop Isle of Wight</strong><span>Local news and useful information for the Island.</span></div></footer>
+</body>
+</html>
