@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords, from a 5×5 mini to an 11×11 challenge, refreshed daily.">
-  <title>Games and Daily Crosswords | News Drop Isle of Wight</title>
+  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords and a playable Lichess puzzle of the day.">
+  <title>Games, Crosswords and Chess | News Drop Isle of Wight</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="CSS/newsroom.css">
   <link rel="stylesheet" href="CSS/games.css">
   <script src="js/games.js" defer></script>
+  <script type="module" src="js/chess-puzzle.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to games</a>
@@ -25,11 +26,12 @@
       <div>
         <p class="kicker">THE PUZZLE DESK</p>
         <h1 id="games-title">Games</h1>
-        <p>Put the kettle on. Three new crosswords to get your teeth into every day.</p>
+        <p>Put the kettle on. Daily crosswords and chess tactics.</p>
       </div>
       <div class="games-motif" aria-hidden="true"><span>W</span><span>I</span><span>G</span><span>H</span><span>T</span></div>
     </section>
-    <section class="games-card" aria-labelledby="crossword-title">
+    <nav class="games-jump" aria-label="Games on this page"><a href="#crosswords">Crosswords</a><a href="#chess">Chess puzzles</a></nav>
+    <section id="crosswords" class="games-card" aria-labelledby="crossword-title">
       <div class="games-card-head">
         <p class="kicker">FRESH DAILY · FREE TO PLAY</p>
         <h2 id="crossword-title">The daily crossword</h2>
@@ -52,6 +54,32 @@
         <p>Free daily crosswords by <a href="https://chaosword.com/">Chaosword</a>.</p>
         <a href="https://chaosword.com/crossword-archive">Browse past puzzles <span aria-hidden="true">↗</span></a>
       </div>
+    </section>
+    <section id="chess" class="games-card chess-card" aria-labelledby="chess-title">
+      <div class="games-card-head">
+        <p class="kicker">THE CHESS CORNER</p>
+        <h2 id="chess-title">Chess puzzles</h2>
+        <p>Find the best move in today’s position, taken from a real game.</p>
+      </div>
+      <div class="chess-tools">
+        <button id="chess-load" type="button" hidden>Load daily puzzle</button>
+        <a href="https://lichess.org/training/daily" id="chess-source">Play on Lichess <span aria-hidden="true">↗</span></a>
+      </div>
+      <p id="chess-status" role="status"></p>
+      <div id="chess-play" hidden>
+        <p id="chess-info"></p>
+        <div class="chess-board" id="chess-board" role="group" aria-label="Chessboard" aria-describedby="chess-help"></div>
+        <p id="chess-help">Tap a piece, then its destination. On a keyboard, use the arrow keys and Enter.</p>
+        <div id="chess-promote" class="chess-tools" role="group" aria-label="Choose a promotion piece" hidden>
+          <button data-promote="q" type="button">Queen</button><button data-promote="r" type="button">Rook</button><button data-promote="b" type="button">Bishop</button><button data-promote="n" type="button">Knight</button><button data-promote="" type="button">Cancel</button>
+        </div>
+        <div class="chess-tools"><button id="chess-hint" type="button">Hint</button><button id="chess-reset" type="button">Start over</button></div>
+      </div>
+      <div class="chess-more">
+        <div><h3>Want a tougher run?</h3><p>Try Puzzle Streak without a clock, or race it in Puzzle Storm.</p></div>
+        <div class="chess-tools"><a href="https://lichess.org/streak">Puzzle Streak ↗</a><a href="https://lichess.org/storm">Puzzle Storm ↗</a></div>
+      </div>
+      <div class="games-credit"><p>Daily puzzle by <a href="https://lichess.org/">Lichess</a>.</p></div>
     </section>
   </main>
   <footer><div class="wrap"><strong>News Drop Isle of Wight</strong><span>Local news and useful information for the Island.</span></div></footer>

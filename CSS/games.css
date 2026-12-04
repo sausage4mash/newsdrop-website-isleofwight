@@ -21,3 +21,27 @@
 #crossword-player{margin-top:1rem;max-width:100%;background:#f1f2e9;border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
 #crossword-player iframe{display:block;width:100%;height:740px;border:0}
 @media(max-width:40rem){.games-motif{display:none}.games-card:has(#crossword-player:not([hidden])){padding-inline:.65rem}#crossword-player iframe{height:800px}}
+
+.games-jump{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .9rem}
+.games-jump a,.chess-tools a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);font-weight:700}
+.chess-card{margin-top:1rem}
+.chess-tools{margin:.65rem 0;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+#chess-load{background:#172a29;color:#fffefa;border-color:#172a29}
+#chess-status:empty{display:none}
+#chess-status,#chess-info,#chess-help{font-size:.94rem}
+#chess-status{font-weight:700}
+.chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,31rem);aspect-ratio:1;overflow:hidden;border:2px solid #172a29;border-radius:.3rem;margin:.5rem 0}
+.chess-board button{border:0;border-radius:0;position:relative;min-height:0;min-width:0;aspect-ratio:1;padding:0;display:grid;place-items:center;font-weight:400;touch-action:manipulation}
+.chess-board button.light{background:#ebddba}
+.chess-board button.dark{background:#829488}
+.chess-board button.is-move{background:#bed297}
+.chess-board button.is-hint{box-shadow:inset 0 0 0 4px #9b302c}
+.chess-board button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #193a36}
+.chess-board button:focus-visible{outline:3px solid #a12d2c;outline-offset:-3px;z-index:1}
+.chess-piece{font:clamp(1.25rem,7vw,2.45rem)/1 "DejaVu Sans","Segoe UI Symbol",sans-serif;color:#172a29}
+.chess-piece.white{color:#fffdf2;text-shadow:-1px -1px #172a29,1px -1px #172a29,-1px 1px #172a29,1px 1px #172a29}
+.chess-coord{position:absolute;color:#1c3227;font-size:clamp(.5rem,1.9vw,.69rem);line-height:1;font-weight:800}
+.chess-file{right:.12rem;bottom:.12rem}
+.chess-rank{left:.12rem;top:.12rem}
+.chess-more{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.2rem 1rem;flex-wrap:wrap}
+.chess-more h3{font-size:1.35rem}
