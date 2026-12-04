@@ -1,112 +1,86 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather App - Isle of Wight</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a town on the Isle of Wight weather map for hourly rain, temperature and wind, a seven-day outlook, and official radar and warnings.">
+  <title>Island Weather Map | News Drop Isle of Wight</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="CSS/newsroom.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="CSS/island-weather.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="js/island-weather.js" defer></script>
 </head>
-<body class="bg-gradient-to-r from-blue-500 to-indigo-600 min-h-screen flex items-center justify-center font-sans mt-10">
-  <div class="bg-white bg-opacity-90 shadow-2xl rounded-2xl p-8 max-w-sm w-full">
-    <h1 class="text-2xl font-bold text-center mb-4">Isle of Wight Weather</h1>
+<body>
+  <a class="skip" href="#main">Skip to weather</a>
+  <header class="masthead"><div class="wrap">
+    <p class="edition"><span>ISLE OF WIGHT</span><span>WEATHER DESK</span></p>
+    <a class="brand" href="./" aria-label="News Drop home">News Drop<span>.</span></a>
+    <p class="strapline">News at the speed of Wight</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./#latest">Latest news</a><a href="weather.html" aria-current="page">Island weather</a><a href="roadworks.html">Roadworks</a><a href="contact.html">Contact</a>
+    </nav>
+  </div></header>
 
-    <div id="weatherResult" class="mt-2 hidden">
-      <div class="flex items-center justify-center space-x-4 mb-2">
-        <span id="todayIcon" class="text-4xl"></span>
-        <h2 class="text-xl font-semibold text-center">Isle of Wight</h2>
+  <main id="main" class="wrap wx">
+    <section class="wx-intro" aria-labelledby="wx-title">
+      <div><p class="kicker">THE ISLAND FORECAST</p>
+        <h1 id="wx-title">Island weather</h1>
+        <p>From Freshwater to Ryde. Pick a place to see when the rain rolls in and how windy it’ll get.</p>
       </div>
-      <p class="text-center text-gray-700" id="temperature"></p>
-      <p class="text-center text-gray-600 italic" id="description"></p>
-      <p class="text-center text-sm text-gray-500" id="todayForecast"></p>
-    </div>
-
-    <div id="forecastResult" class="mt-6 hidden">
-      <h3 class="text-lg font-semibold text-center mb-2">7-Day Forecast</h3>
-      <ul id="forecastList" class="space-y-2"></ul>
-    </div>
-  </div>
-
-  <script>
-    const weatherIcons = {
-      0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️',
-      45: '🌫️', 48: '🌫️', 51: '🌦️', 53: '🌦️', 55: '🌧️',
-      61: '🌦️', 63: '🌧️', 65: '🌧️', 71: '🌨️', 73: '🌨️', 75: '❄️',
-      80: '🌧️', 81: '🌧️', 82: '⛈️', 95: '⛈️', 96: '⛈️', 99: '⛈️'
-    };
-
-    const weatherDescriptions = {
-      0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
-      45: 'Fog', 48: 'Depositing rime fog', 51: 'Light drizzle', 53: 'Moderate drizzle', 55: 'Dense drizzle',
-      61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain',
-      71: 'Slight snow fall', 73: 'Moderate snow fall', 75: 'Heavy snow fall',
-      80: 'Slight rain showers', 81: 'Moderate rain showers', 82: 'Violent rain showers',
-      95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Severe thunderstorm'
-    };
-
-    function getDayName(dateStr) {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString('en-UK', { weekday: 'short' });
-    }
-
-    async function getWeather() {
-      const latitude = 50.6989;
-      const longitude = -1.2914;
-      const currentUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
-      const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Europe%2FLondon`;
-
-      try {
-        const [currentRes, forecastRes] = await Promise.all([
-          fetch(currentUrl),
-          fetch(forecastUrl)
-        ]);
-
-        if (!currentRes.ok || !forecastRes.ok) throw new Error('Weather data not found');
-
-        const currentData = await currentRes.json();
-        const forecastData = await forecastRes.json();
-
-        const weather = currentData.current_weather;
-        const todayCode = forecastData.daily.weathercode[0];
-        const todayDesc = weatherDescriptions[todayCode] || 'Unknown weather';
-
-        document.getElementById('temperature').innerText = `${weather.temperature}°C`;
-        document.getElementById('description').innerText = `Windspeed: ${weather.windspeed} km/h`;
-        document.getElementById('todayIcon').innerText = weatherIcons[todayCode] || '❓';
-        document.getElementById('todayForecast').innerText = `Today's forecast: ${todayDesc}`;
-        document.getElementById('weatherResult').classList.remove('hidden');
-
-        const forecastList = document.getElementById('forecastList');
-        forecastList.innerHTML = '';
-        const days = forecastData.daily.time;
-        const codes = forecastData.daily.weathercode;
-
-        for (let i = 0; i < days.length; i++) {
-          const day = getDayName(days[i]);
-          const max = forecastData.daily.temperature_2m_max[i];
-          const min = forecastData.daily.temperature_2m_min[i];
-          const code = codes[i];
-
-          const item = document.createElement('li');
-          item.className = 'bg-white shadow rounded-lg p-3 flex items-center justify-between';
-
-          item.innerHTML = `
-            <div class="flex items-center space-x-4">
-              <span class="text-sm font-semibold text-gray-700 w-10">${day}</span>
-              <span class="text-2xl leading-none">${weatherIcons[code] || '❓'}</span>
+      <div class="wx-links" aria-label="Met Office weather tools">
+        <a href="https://weather.metoffice.gov.uk/maps-and-charts/rainfall-radar-forecast-map">Rain radar <span aria-hidden="true">↗</span></a>
+        <a class="wx-warning" href="https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings">Official warnings <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <noscript><p class="wx-message">Turn on JavaScript for the map and forecasts, or use the Met Office links above.</p></noscript>
+    <section id="wx-app" hidden>
+      <div class="wx-grid">
+        <section class="wx-map-card" aria-labelledby="wx-map-title">
+          <div class="wx-map-head">
+            <div><p class="kicker">EXPLORE THE ISLAND</p><h2 id="wx-map-title">Pick a place</h2></div>
+            <label>Town or village <select id="wx-place"></select></label>
+          </div>
+          <div id="wx-map" role="region" aria-label="Map of Island forecast locations" aria-describedby="wx-map-note" hidden></div>
+          <div class="wx-map-foot"><p id="wx-map-note">Tap a pin or use the town selector. The pins show forecast locations, not live radar.</p>
+            <div class="wx-map-actions"><a href="#wx-forecast">View forecast <span aria-hidden="true">↓</span></a><button id="wx-reset" type="button" hidden>Reset map</button></div></div>
+        </section>
+        <section id="wx-forecast" class="wx-now" aria-labelledby="wx-town" tabindex="-1">
+          <p class="wx-eyebrow">FORECAST NOW</p>
+          <h2 id="wx-town">Newport</h2>
+          <p id="wx-status" role="status"></p>
+          <div id="wx-now-data" hidden>
+            <div class="wx-reading"><span id="wx-icon" aria-hidden="true"></span><strong id="wx-temperature"></strong></div>
+            <p id="wx-condition"></p>
+            <dl id="wx-metrics"></dl>
+            <p id="wx-valid"></p>
+          </div>
+          <button id="wx-retry" type="button" hidden>Try again</button>
+        </section>
+      </div>
+      <div id="wx-details" hidden>
+        <section class="wx-panel" aria-labelledby="wx-hour-title">
+          <div class="wx-panel-head">
+            <div><p class="kicker">PLAN YOUR DAY</p><h2 id="wx-hour-title">Next 12 hours</h2></div>
+            <div class="wx-switch" role="group" aria-label="Hourly forecast view">
+              <button type="button" data-view="rain" aria-pressed="true">Rain</button>
+              <button type="button" data-view="temperature" aria-pressed="false">Temperature</button>
+              <button type="button" data-view="wind" aria-pressed="false">Wind</button>
             </div>
-            <span class="text-sm text-gray-600">${min}°C / ${max}°C</span>
-          `;
-
-          forecastList.appendChild(item);
-        }
-
-        document.getElementById('forecastResult').classList.remove('hidden');
-      } catch (error) {
-        alert(error.message);
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', getWeather);
-  </script>
+          </div>
+          <p id="wx-hour-note" class="wx-help"></p>
+          <div class="wx-hour-scroll" tabindex="0" role="region" aria-label="Scrollable hourly forecast"><ol id="wx-hours"></ol></div>
+        </section>
+        <section class="wx-panel" aria-labelledby="wx-week-title">
+          <p class="kicker">LOOKING AHEAD</p><h2 id="wx-week-title">Seven-day outlook</h2>
+          <p class="wx-help">Today shows the remaining hours. Later in the week, temperatures are based on less frequent forecast readings.</p>
+          <ol id="wx-week"></ol>
+        </section>
+      </div>
+    </section>
+    <p class="wx-source">Forecast data: <a href="https://api.met.no/">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted by News Drop. Model forecasts, not weather station readings. All times are UK local time.</p>
+  </main>
+  <footer><div class="wrap"><strong>News Drop Isle of Wight</strong><span>Local news and useful information for the Island.</span></div></footer>
 </body>
 </html>
