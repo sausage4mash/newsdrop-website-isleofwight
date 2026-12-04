@@ -1,0 +1,28 @@
+.sudoku{margin-top:1rem}
+.sudoku-top,.sudoku-levels,.sudoku-actions{display:flex;align-items:center;gap:.4rem .65rem;flex-wrap:wrap}
+.sudoku-top{justify-content:space-between;margin:.8rem 0}
+.sudoku-levels [aria-pressed=true],.sudoku-actions [aria-pressed=true]{background:#172a29;color:#fffefa;border-color:#172a29}
+#sudoku-status{font-weight:700;min-height:1.6rem}
+#sudoku-date,#sudoku-help,#sudoku-save{font-size:.88rem}
+.sudoku-layout{display:grid;grid-template-columns:minmax(0,31rem) minmax(0,18rem);align-items:start;gap:1rem 1.5rem}
+.sudoku-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;aspect-ratio:1;background:#fffefa;isolation:isolate;border:2px solid #172a29}
+.sudoku-board button{display:grid;place-items:center;aspect-ratio:1;position:relative;min-width:0;min-height:0;padding:0;border:0;border-right:1px solid #b2beb5;border-bottom:1px solid #b2beb5;border-radius:0;color:#17594e;background:#fffefa;font:700 clamp(.96rem,5vw,1.6rem)/1 system-ui;font-variant-numeric:tabular-nums;touch-action:manipulation}
+.sudoku-board button:nth-child(9n+3),.sudoku-board button:nth-child(9n+6){border-right:2px solid #172a29}
+.sudoku-board button:nth-child(n+19):nth-child(-n+27),.sudoku-board button:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #172a29}
+.sudoku-board button:nth-child(9n){border-right:0}
+.sudoku-board button:nth-child(n+73){border-bottom:0}
+.sudoku-board button.given{color:#172a29;background:#efeee4}
+.sudoku-board button.peer{background:#edf4eb}
+.sudoku-board button.duplicate{color:#8e2424;background:#f8dfd8}
+.sudoku-board button[aria-pressed=true]{background:#c9e2d5;box-shadow:inset 0 0 0 2px #22594d}
+.sudoku-board button.duplicate[aria-pressed=true]{background:#f8d4c9;box-shadow:inset 0 0 0 2px #8e2424}
+.sudoku-board button:focus-visible{outline:2px solid #a12d2c;outline-offset:-3px;z-index:1}
+.sudoku-note-grid{position:absolute;inset:2px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);align-items:center;justify-items:center;color:#354a42;font:700 clamp(.48rem,2.25vw,.74rem)/1 system-ui}
+.sudoku-notes{font-variant-numeric:tabular-nums}
+.sudoku-digits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;margin:.6rem 0}
+.sudoku-digits button{padding:.28rem 0;font-size:1.12rem;min-height:2.75rem}
+.sudoku-controls button:disabled{opacity:.58;cursor:default}
+.sudoku-actions{margin:.65rem 0}
+#sudoku-reset{margin-top:.4rem}
+#sudoku-confirm p{flex-basis:100%;color:var(--red);font-weight:700}
+@media(max-width:48rem){.sudoku-layout{grid-template-columns:minmax(0,31rem)}.sudoku-controls{max-width:30rem}}

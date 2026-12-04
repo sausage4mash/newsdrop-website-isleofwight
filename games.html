@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords and a playable Lichess puzzle of the day.">
-  <title>Games, Crosswords and Chess | News Drop Isle of Wight</title>
+  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords, Sudoku and a playable Lichess puzzle of the day.">
+  <title>Games, Crosswords, Chess and Sudoku | News Drop Isle of Wight</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="CSS/newsroom.css">
   <link rel="stylesheet" href="CSS/games.css?v=c2c4b0e">
+  <link rel="stylesheet" href="CSS/sudoku.css?v=1">
   <script src="js/games.js" defer></script>
+  <script type="module" src="js/sudoku.js?v=1"></script>
   <script type="module" src="js/chess-puzzle.js"></script>
 </head>
 <body>
@@ -26,11 +28,11 @@
       <div>
         <p class="kicker">THE PUZZLE DESK</p>
         <h1 id="games-title">Games</h1>
-        <p>Put the kettle on. Daily crosswords and chess tactics.</p>
+        <p>Put the kettle on. Daily crosswords, chess tactics and Sudoku.</p>
       </div>
       <div class="games-motif" aria-hidden="true"><span>W</span><span>I</span><span>G</span><span>H</span><span>T</span></div>
     </section>
-    <nav class="games-jump" aria-label="Games on this page"><a href="#crosswords">Crosswords</a><a href="#chess">Chess puzzles</a></nav>
+    <nav class="games-jump" aria-label="Games on this page"><a href="#crosswords">Crosswords</a><a href="#chess">Chess puzzles</a><a href="#sudoku">Sudoku</a></nav>
     <section id="crosswords" class="games-card" aria-labelledby="crossword-title">
       <div class="games-card-head">
         <p class="kicker">FRESH DAILY · FREE TO PLAY</p>
@@ -80,6 +82,43 @@
         <div class="chess-tools"><a href="https://lichess.org/streak">Puzzle Streak ↗</a><a href="https://lichess.org/storm">Puzzle Storm ↗</a></div>
       </div>
       <div class="games-credit"><p>Daily puzzle by <a href="https://lichess.org/">Lichess</a>.</p></div>
+    </section>
+    <section id="sudoku" class="games-card sudoku" aria-labelledby="sudoku-title">
+      <p class="kicker">THE NUMBER PUZZLE</p>
+      <h2 id="sudoku-title">Daily Sudoku</h2>
+      <p>Fill each row, column and 3×3 box with the numbers 1–9, without repeating a number.</p>
+      <p id="sudoku-status" role="status">Loading today’s Sudoku…</p>
+      <noscript><p>Turn on JavaScript to play Sudoku.</p></noscript>
+      <div id="sudoku-game" hidden>
+        <div class="sudoku-top">
+          <div id="sudoku-levels" class="sudoku-levels" role="group" aria-label="Sudoku difficulty">
+            <button type="button" data-level="easy" aria-pressed="true">Easy</button>
+            <button type="button" data-level="medium" aria-pressed="false">Medium</button>
+            <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+          </div>
+          <p id="sudoku-date"></p>
+        </div>
+        <div class="sudoku-layout">
+          <div id="sudoku-board" class="sudoku-board" role="group" aria-label="Sudoku board" aria-describedby="sudoku-help"></div>
+          <div class="sudoku-controls">
+            <p id="sudoku-help">Tap a square, then a number. With a keyboard, use the arrows and number keys. Use Pencil for possible numbers.</p>
+            <div id="sudoku-digits" class="sudoku-digits" role="group" aria-label="Enter a number"></div>
+            <div class="sudoku-actions">
+              <button type="button" id="sudoku-pencil" aria-pressed="false">Pencil</button>
+              <button type="button" id="sudoku-erase">Erase</button>
+              <button type="button" id="sudoku-undo">Undo</button>
+              <button type="button" id="sudoku-check">Check</button>
+            </div>
+            <p id="sudoku-save">Progress is saved on this device, separately for each level.</p>
+            <button type="button" id="sudoku-reset">Start over</button>
+            <div id="sudoku-confirm" class="sudoku-actions" hidden>
+              <p>Clear your progress for this level?</p>
+              <button type="button" id="sudoku-reset-yes">Clear puzzle</button>
+              <button type="button" id="sudoku-reset-no">Keep playing</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer><div class="wrap"><strong>News Drop Isle of Wight</strong><span>Local news and useful information for the Island.</span></div></footer>
