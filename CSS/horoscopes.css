@@ -1,0 +1,32 @@
+#horoscopes.nd-stars{padding:0;overflow:hidden;border:1px solid #d9cfc7;border-radius:18px;background:#fffaf3;color:#241b2a;scroll-margin-top:1rem}
+#horoscopes [hidden]{display:none!important}
+.nd-stars .nd-stars-banner{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.35rem,4.5vw,3rem);color:#fff9ee;background:radial-gradient(ellipse at 89% 10%,#623647 0%,transparent 59%),linear-gradient(118deg,#221929,#382337);border-bottom:4px solid #af7837}
+.nd-stars .nd-stars-heading{position:relative;max-width:33rem}
+.nd-stars .nd-stars-banner .nd-stars-eyebrow{margin:0 0 .55rem;font:750 .76rem/1.4 system-ui;letter-spacing:.17em;color:#f8d49d}
+.nd-stars .nd-stars-banner h2{margin:0;color:inherit;font:700 clamp(1.85rem,4.7vw,3.4rem)/1.05 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.nd-stars .nd-stars-banner p:last-child{color:#f6e5e8;margin:.7rem 0 0}
+.nd-stars .nd-constellation{position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:clamp(8rem,31vw,18rem);height:auto;color:#f8d49d;z-index:-1;pointer-events:none}
+.nd-stars .nd-stars-body{padding:clamp(.9rem,2.8vw,1.7rem)}
+.nd-stars .nd-signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
+.nd-stars .nd-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;min-width:0;min-height:3.55rem;margin:0;padding:.45rem .15rem;background:#fffefb;color:#3f2a42;border:1px solid #d9c8cb;border-radius:.65rem;box-shadow:none;cursor:pointer;font:700 clamp(.75rem,1.5vw,.95rem)/1.2 system-ui}
+.nd-stars .nd-sign:hover{background:#f7e9e6;border-color:#906277}
+.nd-stars .nd-sign[aria-pressed=true]{color:#fff9ee;background:#512b45;border-color:#512b45}
+.nd-stars .nd-sign:focus-visible,.nd-stars a:focus-visible{outline:3px solid #8d4220;outline-offset:2px}
+.nd-stars .nd-sign-glyph,.nd-stars .nd-reading-glyph{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",sans-serif;font-variant-emoji:text}
+.nd-stars .nd-sign-glyph{font-size:1.32rem;line-height:1.1}
+.nd-stars #horoscope-status{min-height:1.35em;margin:.85rem 0;color:#59495e;font-size:.91rem}
+.nd-stars #horoscope-status:empty{display:none}
+.nd-stars #horoscope-status.nd-loaded{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nd-stars .nd-reading{margin-top:.8rem;border:1px solid #e4d6cf;border-radius:.8rem;background:#fff;overflow:hidden;overflow-wrap:anywhere}
+.nd-stars .nd-reading-header{display:flex;align-items:center;gap:.85rem;padding:.95rem 1rem;background:#f7ece8;border-bottom:1px solid #e4d6cf}
+.nd-stars .nd-reading-header h3{color:#352237;margin:.15rem 0 0;font:700 1.7rem/1.1 Georgia,serif}
+.nd-stars .nd-reading-header time{color:#655265;font-size:.83rem}
+.nd-stars .nd-reading-glyph{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;background:#512b45;color:#fff9ee;border-radius:50%;font-size:1.55rem}
+.nd-stars #horoscope-text{padding:.9rem 1rem}
+.nd-stars #horoscope-text p{color:#342838;line-height:1.55;margin:0 0 .9rem}
+.nd-stars #horoscope-text p:last-child{margin:0}
+.nd-stars #horoscope-text strong{color:#512b45}
+.nd-stars .nd-stars-body .nd-stars-credit{color:#635067;font-size:.83rem;margin:.9rem 0 0}
+.nd-stars .nd-stars-credit a{color:#7c2643;font-weight:700;text-decoration:underline}
+@media(max-width:670px){.nd-stars .nd-signs{grid-template-columns:repeat(4,minmax(0,1fr))}.nd-stars .nd-constellation{opacity:.27}}
+@media(max-width:365px){.nd-stars .nd-signs{grid-template-columns:repeat(3,minmax(0,1fr))}}
