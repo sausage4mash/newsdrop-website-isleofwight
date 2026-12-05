@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const pageSize = 12;
-  const topics = {business:"Business",community:"Community",crime:"Crime",environment:"Environment",health:"Health",politics:"Politics",travel:"Travel"};
+  const topics = {business:"Business",community:"Community",crime:"Crime",environment:"Environment",health:"Health",history:"Island History",politics:"Politics",travel:"Travel"};
   const el = id => document.getElementById(id);
   const feed = el("story-feed"), status = el("story-status"), search = el("story-search");
   const topic = el("story-topic"), sort = el("story-sort"), controls = el("story-controls");
