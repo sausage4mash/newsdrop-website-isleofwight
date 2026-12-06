@@ -26,7 +26,9 @@
 .games-jump a,.chess-tools a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--white);font-weight:700}
 .chess-card{margin-top:1rem}
 .chess-tools{margin:.65rem 0;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-#chess-load{background:#172a29;color:#fffefa;border-color:#172a29}
+#chess-levels[hidden],#chess-promote[hidden],#chess-next[hidden]{display:none}
+#chess-levels button,#chess-next{min-height:2.75rem}
+#chess-levels button[aria-pressed=true]{background:#172a29;color:#fffefa;border-color:#172a29}
 #chess-status:empty{display:none}
 #chess-status,#chess-info,#chess-help{font-size:.94rem}
 #chess-status{font-weight:700}

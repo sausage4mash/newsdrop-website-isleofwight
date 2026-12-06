@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords, Sudoku and a playable Lichess puzzle of the day.">
+  <meta name="description" content="Take a crossword break with News Drop Isle of Wight. Three free Chaosword crosswords, Sudoku and daily chess and three practice levels.">
   <title>Games, Crosswords, Chess and Sudoku | News Drop Isle of Wight</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="CSS/newsroom.css">
-  <link rel="stylesheet" href="CSS/games.css?v=c2c4b0e">
+  <link rel="stylesheet" href="CSS/games.css?v=chesslevels1">
   <link rel="stylesheet" href="CSS/sudoku.css?v=1">
   <script src="js/games.js" defer></script>
   <script type="module" src="js/sudoku.js?v=1"></script>
-  <script type="module" src="js/chess-puzzle.js"></script>
+  <script type="module" src="js/chess-puzzle.js?v=levels1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to games</a>
@@ -64,10 +64,17 @@
       <div class="games-card-head">
         <p class="kicker">THE CHESS CORNER</p>
         <h2 id="chess-title">Chess puzzles</h2>
-        <p>Find the best move in today’s position, taken from a real game.</p>
+        <p>Find the best move in positions from real games. Try the Daily Puzzle or practise at your own level.</p>
       </div>
+      <div id="chess-levels" class="chess-tools" role="group" aria-label="Choose chess puzzle difficulty" hidden>
+        <button type="button" data-chess-level="daily" aria-pressed="false">Daily Puzzle</button>
+        <button type="button" data-chess-level="easy" aria-pressed="false">Easy</button>
+        <button type="button" data-chess-level="medium" aria-pressed="false">Medium</button>
+        <button type="button" data-chess-level="hard" aria-pressed="false">Hard</button>
+      </div>
+      <noscript><p>Turn on JavaScript to play here, or use the Lichess link below.</p></noscript>
       <div class="chess-tools">
-        <button id="chess-load" type="button" hidden>Load daily puzzle</button>
+        <button id="chess-next" type="button" hidden>Next puzzle</button>
         <a href="https://lichess.org/training/daily" id="chess-source">Play on Lichess <span aria-hidden="true">↗</span></a>
       </div>
       <p id="chess-status" role="status"></p>
@@ -84,7 +91,7 @@
         <div><h3>Want a tougher run?</h3><p>Try Puzzle Streak without a clock, or race it in Puzzle Storm.</p></div>
         <div class="chess-tools"><a href="https://lichess.org/streak">Puzzle Streak ↗</a><a href="https://lichess.org/storm">Puzzle Storm ↗</a></div>
       </div>
-      <div class="games-credit"><p>Daily puzzle by <a href="https://lichess.org/">Lichess</a>.</p></div>
+      <div class="games-credit"><p>Daily puzzle by <a href="https://lichess.org/">Lichess</a>. Practice puzzles from the <a href="https://database.lichess.org/#puzzles">Lichess open puzzle database</a> (CC0).</p></div>
     </section>
     <section id="sudoku" class="games-card sudoku" aria-labelledby="sudoku-title">
       <p class="kicker">THE NUMBER PUZZLE</p>

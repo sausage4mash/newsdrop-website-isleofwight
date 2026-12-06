@@ -1,9 +1,12 @@
 import { Chess } from './chess-rules.js';
 
 const byId = id => document.getElementById('chess-' + id);
-const board = byId('board'), load = byId('load'), play = byId('play'), hint = byId('hint');
+const board = byId('board'), levels = byId('levels'), play = byId('play'), hint = byId('hint');
 const status = byId('status'), promo = byId('promote'), reset = byId('reset');
-const source = byId('source');
+const source = byId('source'), next = byId('next');
+const names = {daily:'Daily Puzzle',easy:'Easy',medium:'Medium',hard:'Hard'};
+const indices = {easy:0,medium:0,hard:0};
+let bank, daily, active, request = 0;
 const types = {p:['pawn','♟'],n:['knight','♞'],b:['bishop','♝'],r:['rook','♜'],q:['queen','♛'],k:['king','♚']};
 let model, game, side, files, ranks, selection, indicated, last, focus, moveIndex, phase, promotion, replyTimer;
 let squares = [];
@@ -76,7 +79,9 @@ function squareButton(file, rank, r, c) {
 function restart() {
   clearTimeout(replyTimer);
   game = new Chess(model.fen);
-  side = game.turn();
+  const turn = game.turn();
+  if (side !== turn) squares = [];
+  side = turn;
   files = side === 'w' ? 'abcdefgh' : 'hgfedcba';
   ranks = side === 'w' ? '87654321' : '12345678';
   focus = files[0] + ranks[0];
@@ -88,7 +93,7 @@ function restart() {
     squares = [...ranks].flatMap((rank,r) => [...files].map((file,c) => squareButton(file,rank,r,c)));
     board.replaceChildren(...squares);
   }
-  byId('info').textContent = who(side) + ' to move' + (model.rating === null ? '' : ' · Puzzle rating ' + model.rating);
+  byId('info').textContent = names[active] + ' · ' + who(side) + ' to move' + (model.rating === null ? '' : ' · Puzzle rating ' + model.rating);
   promo.hidden = true;
   render();
   message(who(side) + ' to move. ' + opening);
@@ -174,33 +179,61 @@ hint.addEventListener('click', () => {
 });
 reset.addEventListener('click', restart);
 
-load.hidden = false;
-load.addEventListener('click', async () => {
-  load.disabled = true;
-  message('Loading the daily puzzle…');
+async function getDaily() {
+  if (daily) return daily;
+  const key = 'newsdrop-lichess-daily-1';
+  let cached;
+  try { cached = JSON.parse(localStorage.getItem(key)); } catch { /* Storage can be unavailable. */ }
+  if (cached && Date.now() - cached.time < 3600000 && Date.now() >= cached.time) {
+    try { return daily = validate(cached.data); } catch { /* Get a fresh copy. */ }
+  }
+  const res = await fetch('https://lichess.org/api/puzzle/daily',{credentials:'omit',signal:AbortSignal.timeout(12000)});
+  if (!res.ok) throw new Error('Puzzle unavailable');
+  const data = await res.json();
+  daily = validate(data);
+  try { localStorage.setItem(key,JSON.stringify({time:Date.now(),data})); } catch { /* Continue without caching. */ }
+  return daily;
+}
+
+async function getPractice(level) {
+  if (!bank) {
+    bank = fetch(new URL('./chess-practice.v1.json', import.meta.url),{signal:AbortSignal.timeout(10000)})
+      .then(r => { if (!r.ok) throw new Error('Practice puzzles unavailable'); return r.json(); })
+      .catch(error => { bank = null; throw error; });
+  }
+  const puzzles = (await bank)[level];
+  const [id,fen,lastMove,rating,...solution] = puzzles[indices[level] % puzzles.length];
+  return validate({puzzle:{id,fen,lastMove,rating,solution}});
+}
+
+async function choose(level, advance = false) {
+  if (!advance && level === active && !play.hidden) return;
+  const token = ++request;
+  clearTimeout(replyTimer);
+  active = level;
+  if (advance) indices[level]++;
+  levels.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chessLevel === level)));
+  phase = 'loading';
+  play.hidden = true;
+  next.hidden = true;
+  source.href = level === 'daily' ? 'https://lichess.org/training/daily' : 'https://lichess.org/training';
+  message('Loading ' + names[level] + '…');
   try {
-    const key = 'newsdrop-lichess-daily-1';
-    let cached;
-    try { cached = JSON.parse(localStorage.getItem(key)); } catch { /* Storage can be unavailable. */ }
-    if (cached && Date.now() - cached.time < 3600000 && Date.now() >= cached.time) {
-      try { model = validate(cached.data); } catch { /* Get a fresh copy. */ }
-    }
-    if (!model) {
-      const res = await fetch('https://lichess.org/api/puzzle/daily',{credentials:'omit',signal:AbortSignal.timeout(12000)});
-      if (!res.ok) throw new Error('Puzzle unavailable');
-      const data = await res.json();
-      model = validate(data);
-      try { localStorage.setItem(key,JSON.stringify({time:Date.now(),data})); } catch { /* Continue without caching. */ }
-    }
+    const puzzle = await (level === 'daily' ? getDaily() : getPractice(level));
+    if (token !== request) return;
+    model = puzzle;
     source.href = 'https://lichess.org/training/' + model.id;
-    load.hidden = true;
+    next.hidden = level === 'daily';
     play.hidden = false;
     restart();
-    board.querySelector('[tabindex="0"]').focus({preventScroll:true});
+    if (advance) next.focus({preventScroll:true});
   } catch {
-    message('The daily puzzle couldn’t load. Try again or play on Lichess.');
-    load.textContent = 'Try again';
-  } finally {
-    load.disabled = false;
+    if (token === request) message(names[level] + ' couldn’t load. Select it again to retry or play on Lichess.');
   }
+}
+levels.hidden = false;
+levels.addEventListener('click', event => {
+  const button = event.target.closest('[data-chess-level]');
+  if (button) choose(button.dataset.chessLevel);
 });
+next.addEventListener('click', () => { if (active && active !== 'daily') choose(active,true); });
