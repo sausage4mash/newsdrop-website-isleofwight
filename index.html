@@ -7,6 +7,8 @@
   <title>News Drop Isle of Wight | Local news</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="CSS/newsroom.css">
+  <link rel="stylesheet" href="CSS/front-page-menu.css?v=1">
+  <script src="js/front-page-menu.js?v=1" defer></script>
   <script src="js/newsroom.js?v=history1" defer></script>
 </head>
 <body>
@@ -16,8 +18,29 @@
       <p class="edition"><span>ISLE OF WIGHT</span><span id="edition-date"></span></p>
       <a class="brand" href="./" aria-label="News Drop home">News Drop<span>.</span></a>
       <p class="strapline">News at the speed of Wight</p>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#latest">Latest news</a><a href="weather.html">Island weather</a><a href="roadworks.html">Roadworks</a><a href="#island-links">Travel &amp; local links</a><a href="games.html">Games</a><a href="horoscopes.html">Horoscopes</a><a href="history.html">Island History</a><a href="contact.html">Contact</a>
+      <nav class="front-nav" aria-label="Main navigation">
+        <div class="front-nav-quick">
+          <a href="#latest">Latest news</a>
+          <a href="weather.html">Weather</a>
+        </div>
+        <details class="front-nav-dropdown" id="front-menu">
+          <summary class="front-nav-toggle">
+            <span class="front-nav-mark" aria-hidden="true"></span>
+            <span>Menu</span>
+            <span class="front-nav-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="front-nav-panel">
+            <p class="front-nav-heading">Explore News Drop</p>
+            <ul class="front-nav-grid">
+              <li><a href="roadworks.html"><strong>Roadworks</strong><span>Closures and diversions</span></a></li>
+              <li><a href="#island-links"><strong>Travel &amp; local links</strong><span>Ferries and Island services</span></a></li>
+              <li><a href="games.html"><strong>Games</strong><span>Chess, Sudoku and crosswords</span></a></li>
+              <li><a href="horoscopes.html"><strong>Horoscopes</strong><span>From the Stars Desk</span></a></li>
+              <li><a href="history.html"><strong>Island History</strong><span>Back in the Day</span></a></li>
+              <li><a href="contact.html"><strong>Contact</strong><span>Tips, events and photos</span></a></li>
+            </ul>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
