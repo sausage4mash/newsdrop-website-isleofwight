@@ -42,7 +42,8 @@
     gtag('consent','update',{...adsOff,analytics_storage:'granted'});
     // Set the clean URL before the tag can produce its automatic page view.
     gtag('set',{page_location:page,page_referrer:cleanLocation(document.referrer,true),
-      allow_google_signals:false,allow_ad_personalization_signals:false});
+      allow_google_signals:false,allow_ad_personalization_signals:false,
+      cookie_domain:'none',cookie_expires:lifetime,cookie_update:false});
     gtag('js', new Date());
     gtag('config', id, {
       send_page_view:true,
@@ -62,7 +63,12 @@
     if (active) { tag?.remove(); active = false; }
     if (!clear) return;
     for (const name of ['_ga', '_ga_' + id.slice(2)]) {
-      document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+      const expired = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+      document.cookie = expired;
+      document.cookie = expired + '; Domain=' + location.hostname;
+      if (location.hostname !== 'newsdropisleofwight.co.uk') {
+        document.cookie = expired + '; Domain=newsdropisleofwight.co.uk';
+      }
     }
   }
 
