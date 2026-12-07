@@ -40,14 +40,16 @@
     const page = location.origin + (location.pathname === '/index.html' ? '/' : location.pathname);
     gtag('consent','default',{...adsOff,analytics_storage:'denied'});
     gtag('consent','update',{...adsOff,analytics_storage:'granted'});
+    // Set the clean URL before the tag can produce its automatic page view.
+    gtag('set',{page_location:page,page_referrer:cleanLocation(document.referrer,true),
+      allow_google_signals:false,allow_ad_personalization_signals:false});
     gtag('js', new Date());
     gtag('config', id, {
-      send_page_view:false,
+      send_page_view:true,
       allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_domain:'none', cookie_expires:lifetime, cookie_update:false,
       page_location:page, page_referrer:cleanLocation(document.referrer,true)
     });
-    gtag('event','page_view',{send_to:id,page_location:page,page_referrer:cleanLocation(document.referrer,true)});
     tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
@@ -124,7 +126,7 @@
     if (event.key !== key && event.key !== null) return;
     state = readChoice();
     apply(true);
-    if (!state || state.choice === 'decline') show(!state);
+    show(!state);
   });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
