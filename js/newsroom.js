@@ -77,8 +77,7 @@
     retry.hidden = true;
     more.hidden = true;
     el("edition-date").textContent = "";
-    feed.replaceChildren();
-    status.textContent = "Loading the latest stories…";
+    status.textContent = "Loading search and filters…";
     feed.setAttribute("aria-busy","true");
     try {
       const index = await getJson("stories/index.json");
@@ -101,7 +100,7 @@
       retry.hidden = unavailable === 0;
       render();
     } catch {
-      status.textContent = "The stories didn’t load. Try again in a moment.";
+      status.textContent = "Search is temporarily unavailable. You can still read the stories shown or browse the archive.";
       retry.hidden = false;
     } finally {
       feed.removeAttribute("aria-busy");

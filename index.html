@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="News Drop Isle of Wight: useful local news, community stories and travel updates from across the Island.">
+  <link rel="canonical" href="https://www.newsdropisleofwight.co.uk/">
   <title>News Drop Isle of Wight | Local news</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="stylesheet" href="CSS/newsroom.css">
   <link rel="stylesheet" href="CSS/front-page-menu.css?v=1">
   <script src="js/front-page-menu.js?v=1" defer></script>
-  <script src="js/newsroom.js?v=history1" defer></script>
+  <script src="js/newsroom.js?v=archive1" defer></script>
 
 <link rel="stylesheet" href="/CSS/analytics-consent.css?v=2"><script src="/js/analytics-consent.js?v=4" defer></script>
 </head>
@@ -39,6 +40,7 @@
               <li><a href="games.html"><strong>Games</strong><span>Chess, Sudoku and crosswords</span></a></li>
               <li><a href="horoscopes.html"><strong>Horoscopes</strong><span>From the Stars Desk</span></a></li>
               <li><a href="history.html"><strong>Island History</strong><span>Back in the Day</span></a></li>
+              <li><a href="archive.html"><strong>Story archive</strong><span>Read past editions</span></a></li>
               <li><a href="contact.html"><strong>Contact</strong><span>Tips, events and photos</span></a></li>
             </ul>
           </div>
@@ -55,9 +57,18 @@
         <label>Sort <select id="story-sort"><option value="latest">Most recent</option><option value="oldest">Oldest first</option></select></label>
         <button id="story-reset" type="reset">Clear filters</button>
       </form>
-      <p id="story-status" class="status" role="status" aria-live="polite">Loading the latest stories…</p>
-      <noscript><p>Turn on JavaScript to browse the latest news. The weather and local links are still available below.</p></noscript>
-      <div id="story-feed" class="feed"></div>
+      <p id="story-status" class="status" role="status" aria-live="polite"></p>
+      <div id="story-feed" class="feed">
+        <!-- latest-static:start -->
+        <article class="story lead"><p class="meta"><span class="badge">Politics</span> <time datetime="2026-12-11">11 December 2026</time></p><h2><a href="/stories/2026-12-11-isle-of-wight-council-reorganisation.html">Ministers’ new Hampshire plan would keep the Isle of Wight council separate</a></h2></article>
+        <article class="story"><p class="meta"><span class="badge">Community</span> <time datetime="2026-12-10">10 December 2026</time></p><h2><a href="/stories/2026-12-10-godshill-christmas-buses.html">Godshill’s weekday buses due back for Christmas roadworks break</a></h2></article>
+        <article class="story"><p class="meta"><span class="badge">Community</span> <time datetime="2026-12-09">9 December 2026</time></p><h2><a href="/stories/2026-12-09-dinosaur-isle-vectidromeus-skull.html">Skull fragments give Sandown clues to an Island dinosaur’s face</a></h2></article>
+        <article class="story"><p class="meta"><span class="badge">Community</span> <time datetime="2026-12-09">9 December 2026</time></p><h2><a href="/stories/2026-12-09-island-christmas-weekend-guide.html">Three Christmas outings this weekend, from Ryde to Freshwater Bay</a></h2></article>
+        <article class="story"><p class="meta"><span class="badge">Politics</span> <time datetime="2026-12-09">9 December 2026</time></p><h2><a href="/stories/2026-12-09-council-improvement-board.html">Who chose the Isle of Wight’s improvement board, and what will it cost?</a></h2></article>
+        <article class="story"><p class="meta"><span class="badge">Travel</span> <time datetime="2026-12-09">9 December 2026</time></p><h2><a href="/stories/2026-12-09-isle-of-wight-roadworks-data.html">Isle of Wight roadworks fell overall, but November was busier</a></h2></article>
+        <!-- latest-static:end -->
+      </div>
+      <p><a href="/archive.html">Browse all stories in the archive</a></p>
       <button id="story-more" class="more" type="button" hidden>Load more stories</button>
       <button id="story-retry" class="more" type="button" hidden>Try again</button>
     </section>
