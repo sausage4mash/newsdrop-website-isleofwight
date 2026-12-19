@@ -7,6 +7,10 @@
   const key = 'newsdrop-basic-counts-v1';
   const oldKey = 'newsdrop-analytics-choice-v1';
   const preferences = location.pathname === '/privacy.html';
+  const counter = document.querySelector('#nd-site-count');
+  const counterNumber = document.querySelector('#nd-site-count-value');
+  const counterURL = 'https://newsdropiow.goatcounter.com/counter/TOTAL.json';
+  let counterAsked = false;
   let tag = null;
   let off = true;
 
@@ -54,12 +58,33 @@
       preference.checked = off;
       if (status) status.textContent = off ? 'Basic counts are off in this browser.' : 'Basic counts are on in this browser.';
     }
+    if (!off && counter && counterNumber && !counterAsked) {
+      counterAsked = true;
+      fetch(counterURL, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(response => { if (!response.ok) throw new Error('Count unavailable'); return response.json(); })
+        .then(data => {
+          if (off) return;
+          const raw = typeof data.count_unique === 'number' || typeof data.count_unique === 'string' ? String(data.count_unique) : '';
+          if (!/^\d{1,3}(?:,\d{3})*$|^\d+$/.test(raw)) return;
+          const visits = Number(raw.replace(/,/g, ''));
+          if (!Number.isSafeInteger(visits) || visits < 0) return;
+          counterNumber.textContent = String(visits).padStart(5, '0');
+          counterNumber.setAttribute('aria-label', new Intl.NumberFormat('en-GB').format(visits) + ' visits');
+          counter.hidden = false;
+        }).catch(() => {});
+    } else if (off && counter) {
+      counter.hidden = true;
+    }
     if (!off && !preferences && !tag) {
       tag = document.createElement('script');
-      tag.type = 'module';
-      tag.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      tag.src = 'https://gc.zgo.at/count.js';
+      tag.async = true;
       tag.referrerPolicy = 'no-referrer';
-      tag.setAttribute('data-cf-beacon', JSON.stringify({token:'39c85ed369d64b878f1c825e28e55c01',spa:false}));
+      tag.setAttribute('data-goatcounter', 'https://newsdropiow.goatcounter.com/count');
+      // All pages share one bucket: public counts reveal no article-level traffic.
+      tag.setAttribute('data-goatcounter-settings', JSON.stringify({
+        path: '/sitewide', title: 'News Drop Isle of Wight', no_events: true
+      }));
       document.head.append(tag);
     } else if (off && tag) {
       tag.remove();

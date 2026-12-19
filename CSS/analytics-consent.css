@@ -12,3 +12,11 @@
 #basic-counts label { display: inline-flex; gap: .55rem; align-items: center; min-height: 2.75rem; }
 #basic-counts-choice { width: 1.15rem; height: 1.15rem; }
 #basic-counts-status { display: block; margin-top: .4rem; }
+
+/* Homepage counter: a compact mechanical-style register in the masthead palette. */
+.nd-traffic{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin-top:.85rem}
+.nd-traffic-counter{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.nd-traffic-counter[hidden]{display:none!important}
+.nd-traffic-digits{display:inline-block;padding:.18em .4em;background:linear-gradient(#312725 49%,#1c1716 50%);border:1px solid #6f3634;border-radius:.3rem;box-shadow:inset 0 0 0 2px #251b1a;color:#fff0cf;font:700 1.2rem/1.25 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.16em}
+.nd-traffic-label{font-size:.78rem}
+.nd-traffic-source{font-size:.75rem;color:inherit;text-underline-offset:.18em}
