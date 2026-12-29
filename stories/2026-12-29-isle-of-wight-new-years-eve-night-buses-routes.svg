@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 744" role="img" aria-labelledby="title desc">
+<title id="title">New Year's Eve night buses on the Isle of Wight</title><desc id="desc">Newport connects to Cowes on N1 via Northwood, East Cowes on N5 via Whippingham, Ryde on N9 via Wootton and Binstead, and Ryde on N3 via Godshill, Ventnor, Shanklin, Sandown and Brading. Selected stops only, not to scale.</desc>
+<rect width="720" height="744" rx="20" fill="#111d31"/>
+<g font-family="system-ui, sans-serif" fill="#fff">
+<text x="28" y="38" font-size="16" font-weight="700" fill="#f5be76" letter-spacing="2">NEWS DROP • TRAVEL</text>
+<text x="28" y="76" font-size="32" font-weight="800">New Year's Eve night buses</text>
+<text x="29" y="104" font-size="20" fill="#ccd6e5">Thursday 31 Dec 2026 · selected stops</text>
+<g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M86 312 V161 H650" stroke="#f5be76"/>
+<path d="M136 312 V254 H650" stroke="#72d7c2"/>
+<path d="M122 345 L167 382 H650" stroke="#8ebdff"/>
+<path d="M122 345 V504 Q122 527 145 527 H210 V632 H570 V504 H650 V382" stroke="#f5a3cb"/>
+</g>
+<g font-size="21" font-weight="800" text-anchor="middle">
+<rect x="165" y="134" width="60" height="40" rx="10" fill="#f5be76"/><text x="195" y="161" fill="#111d31">N1</text>
+<rect x="165" y="227" width="60" height="40" rx="10" fill="#72d7c2"/><text x="195" y="254" fill="#111d31">N5</text>
+<rect x="180" y="362" width="60" height="40" rx="10" fill="#8ebdff"/><text x="210" y="389" fill="#111d31">N9</text>
+<rect x="139" y="465" width="60" height="40" rx="10" fill="#f5a3cb"/><text x="169" y="492" fill="#111d31">N3</text>
+</g>
+<g stroke="#111d31" stroke-width="2">
+<g fill="#f5be76"><circle cx="416" cy="161" r="9"/><circle cx="650" cy="161" r="11"/></g>
+<g fill="#72d7c2"><circle cx="416" cy="254" r="9"/><circle cx="650" cy="254" r="11"/></g>
+<g fill="#8ebdff"><circle cx="337" cy="382" r="9"/><circle cx="493" cy="382" r="9"/></g>
+<g fill="#f5a3cb"><circle cx="210" cy="527" r="9"/><circle cx="210" cy="632" r="9"/><circle cx="380" cy="632" r="9"/><circle cx="570" cy="632" r="9"/><circle cx="650" cy="504" r="9"/></g>
+</g>
+<g font-size="22" font-weight="650" text-anchor="middle">
+<text x="416" y="145">Northwood</text><text x="650" y="144">Cowes</text>
+<text x="416" y="238">Whippingham</text><text x="646" y="237">East Cowes</text>
+<text x="337" y="364">Wootton</text><text x="493" y="364">Binstead</text>
+<text x="233" y="515" text-anchor="start">Godshill</text>
+<text x="210" y="662">Ventnor</text><text x="380" y="662">Shanklin</text><text x="570" y="662">Sandown</text>
+<text x="640" y="482" text-anchor="end">Brading</text>
+</g>
+<rect x="22" y="312" width="154" height="57" rx="16" fill="#f4f4f1" stroke="#111d31" stroke-width="3"/>
+<text x="99" y="347" font-size="23" font-weight="800" fill="#111d31" text-anchor="middle">Newport</text>
+<circle cx="650" cy="382" r="14" fill="#fff" stroke="#111d31" stroke-width="3"/><text x="650" y="357" font-size="27" font-weight="800" text-anchor="middle">Ryde</text>
+<text x="31" y="705" font-size="18" fill="#ccd6e5">Route schematic, not to scale. Check exact stop and time.</text>
+<text x="31" y="728" font-size="15" fill="#ccd6e5">Source: Southern Vectis festive timetable &amp; night-bus guide · 29 Dec</text>
+</g></svg>
